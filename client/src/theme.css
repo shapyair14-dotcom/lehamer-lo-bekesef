@@ -1,0 +1,226 @@
+@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+  --font-sans: "Rubik", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+:root {
+  color-scheme: light dark;
+  --bg: #c9dcf8;
+  --surface: #ffffff;
+  --surface2: #e8f0fd;
+  --text: #081c3d;
+  --dim: #4d6488;
+  --border: #b3c9ec;
+  --accent: #149a44;
+  --accent2: #0c7a34;
+  --on-accent: #ffffff;
+  --gold: #b45309;
+  --gold-bright: #f5c518;
+  --navy: #081c3d;
+  --navy2: #0e2c5e;
+  --radius: 16px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface2);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #040d21;
+    --surface: #0c1f42;
+    --surface2: #122b57;
+    --text: #f2f6ff;
+    --dim: #93a9cc;
+    --border: #1e3c6e;
+    --accent: #22c55e;
+    --accent2: #16a34a;
+    --on-accent: #03170a;
+    --gold: #f5c518;
+    --navy: #081c3d;
+    --navy2: #0e2c5e;
+  }
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+/* רקע אצטדיון: שמיים למעלה, דשא עם פסים למטה */
+.stadium-bg {
+  background:
+    linear-gradient(180deg, rgba(20, 154, 68, 0) 62%, rgba(20, 154, 68, 0.22) 100%),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 56px, rgba(0, 0, 0, 0.03) 56px 112px),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg) 55%, color-mix(in srgb, var(--bg) 55%, #149a44) 130%);
+  background-attachment: fixed;
+}
+
+/* פסים אלכסוניים + גרדיאנטים מפורשים (שכבות באותו כלל, בלי דריסה) */
+.diag-stripes {
+  --stripes: repeating-linear-gradient(
+    -55deg,
+    rgba(255, 255, 255, 0.07) 0 14px,
+    rgba(255, 255, 255, 0) 14px 34px
+  );
+  background-image: var(--stripes);
+}
+.header-grad { background-color: #081c3d; background-image: var(--stripes, none), linear-gradient(to left, #081c3d, #0e2c5e 55%, #0c5a2e); }
+.featured-grad { background-color: #081c3d; background-image: var(--stripes, none), linear-gradient(to bottom left, #0e2c5e, #081c3d 55%, #0c5a2e); }
+.blue-grad { background-color: #0e2c5e; background-image: var(--stripes, none), linear-gradient(to left, #1d4ed8, #081c3d); }
+.green-grad { background-color: #0c5a2e; background-image: var(--stripes, none), linear-gradient(to left, #0c5a2e, #149a44); }
+.accent-grad { background-color: #0c7a34; background-image: linear-gradient(to left, #149a44, #0c7a34); }
+.gold-strip { background: linear-gradient(to left, #149a44, #f5c518, #149a44); }
+
+.odds-num {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes slip-pop {
+  0% { transform: scale(0.85); }
+  55% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+.slip-pop { animation: slip-pop 0.3s ease-out; }
+
+@keyframes sheet-up {
+  from { transform: translateY(28px); opacity: 0.3; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.sheet-up { animation: sheet-up 0.24s ease-out; }
+
+@keyframes card-in {
+  from { transform: translateY(10px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.card-in { animation: card-in 0.35s ease-out both; }
+
+@keyframes confetti-fall {
+  0% { transform: translateY(-8px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(150px) rotate(540deg); opacity: 0; }
+}
+.confetti-piece { animation: confetti-fall 1.6s ease-in both; }
+
+@keyframes live-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); }
+  50% { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); }
+}
+.live-dot { animation: live-pulse 1.4s ease-in-out infinite; }
+
+/* טיקר משחקים רץ */
+@keyframes ticker-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.ticker-track {
+  animation: ticker-scroll 55s linear infinite;
+}
+.ticker-track:hover { animation-play-state: paused; }
+
+/* שלד טעינה */
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, var(--surface2) 25%, var(--border) 50%, var(--surface2) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+/* מעבר באנר פרומו */
+@keyframes promo-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.99); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.promo-in { animation: promo-in 0.4s ease-out both; }
+
+/* זוהר יחס מוגבר */
+@keyframes boost-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(245, 197, 24, 0.55); }
+  50% { box-shadow: 0 0 18px 3px rgba(245, 197, 24, 0.55); }
+}
+.boost-glow { animation: boost-glow 1.8s ease-in-out infinite; }
+
+button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible {
+  outline: 3px solid var(--gold-bright);
+  outline-offset: 2px;
+}
+
+/* רקע תמונת אצטדיון עם שכבת כהות לקריאות */
+.hero-photo {
+  background-size: cover;
+  background-position: center 38%;
+}
+.hero-shade {
+  background: linear-gradient(180deg, rgba(4, 13, 33, 0.55) 0%, rgba(4, 13, 33, 0.78) 62%, rgba(4, 13, 33, 0.92) 100%);
+}
+
+/* ספירה לאחור */
+@keyframes tick-pop {
+  0% { transform: translateY(-3px); opacity: 0.4; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+.tick-pop { animation: tick-pop 0.3s ease-out; }
+
+/* גלגל מזל */
+.wheel-spin {
+  transition: transform 4.6s cubic-bezier(0.12, 0.8, 0.08, 1);
+  will-change: transform;
+}
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.floaty { animation: floaty 3s ease-in-out infinite; }
+
+/* ברק זהב על כפתורים */
+.shine {
+  position: relative;
+  overflow: hidden;
+}
+.shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%);
+  transform: translateX(120%);
+  animation: shine-sweep 2.8s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes shine-sweep {
+  0%, 55% { transform: translateX(120%); }
+  85%, 100% { transform: translateX(-120%); }
+}
+
+@keyframes coin-bounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  30% { transform: translateY(-7px) scale(1.08); }
+  60% { transform: translateY(1px) scale(0.97); }
+}
+.coin-bounce { animation: coin-bounce 0.55s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  .slip-pop, .sheet-up, .card-in, .confetti-piece, .live-dot,
+  .ticker-track, .skeleton, .promo-in, .boost-glow,
+  .tick-pop, .floaty, .coin-bounce { animation: none; }
+  .shine::after { animation: none; }
+  .wheel-spin { transition-duration: 0.4s; }
+}

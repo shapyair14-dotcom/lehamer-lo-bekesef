@@ -1,0 +1,8 @@
+{
+  "description": "להמר, לא בכסף — אתר ניחושי כדורגל בעברית: ליגת העל, גביע המדינה והפרמייר ליג, במטבעות וירטואליים בלבד.",
+  "entry": "client/dist/index.html",
+  "name": "להמר, לא בכסף",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "tvps-hymvrym"
+}
